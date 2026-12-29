@@ -37,7 +37,7 @@
       : 'Importa primeiro um vídeo ou imagem para criar um filme.');
   };
   const observer = new MutationObserver(updateWorkflow);
-  observer.observe(byId('library'), { childList: true });
+  observer.observe(byId('library'), { childList: true, subtree: false });
   updateWorkflow();
 
   // Identificação dos painéis, mantendo todos os IDs e controlos originais.
@@ -88,7 +88,8 @@
       workspace?.classList.add('mobile-active-panel');
     }
   };
-  mq.addEventListener?.('change', syncPanels);
+  if (mq.addEventListener) mq.addEventListener('change', syncPanels);
+  else if (mq.addListener) mq.addListener(syncPanels);
   syncPanels();
 
   // Esc activa o fecho nativo dos diálogos. Mantém feedback anunciado sem alertas intrusivos.
@@ -97,5 +98,5 @@
     state.setAttribute('aria-live', 'polite');
     state.setAttribute('aria-atomic', 'true');
   }
-  byId('progress')?.setAttribute('aria-valuetext', 'Progresso da exportação');
+  byId('progress')?.setAttribute('aria-describedby', 'exportStatus');
 })();
