@@ -1,0 +1,66 @@
+
+/* Melhorias UX/UI progressivas — navegação, legibilidade e acessibilidade */
+:root{--surface-raised:#22252a;--focus-ring:#e5ff9a}
+html{scroll-behavior:smooth}
+button,.import,.upload{min-height:40px;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+button:disabled{opacity:.55}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+label.import:focus-within,label.upload:focus-within,
+a:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+a.skip-link{position:fixed;top:-100px;left:12px;z-index:10000;background:var(--lime);color:#15200a;padding:12px 16px;border-radius:8px;font-weight:700}
+a.skip-link:focus{top:12px}
+#editorPrincipal:focus{outline:none}
+.workflow-hint{font-size:12px;line-height:1.55;border-left:3px solid var(--lime);padding:10px 12px;margin:20px 0 0;background:#242a22;color:#e3eacc;border-radius:0 6px 6px 0}
+.keyboard-help{font-size:12px;color:#b1b5bf;line-height:1.5;margin:4px 0 12px}
+.mobile-panels{display:none}
+button[aria-pressed=true]{border-color:var(--lime)}
+button:disabled:hover{background:#242529}
+#timelineScroll:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+#exportStatus{min-height:1.6em}
+label{line-height:1.45}
+#dialog .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){
+  header{gap:8px;padding:12px 14px}
+  header .brand{margin-right:auto}
+  header #project{order:3;flex:1 1 100%;width:100%;margin:0!important;text-align:left;border:1px solid var(--line)!important;border-radius:7px;padding:10px}
+  header #export{margin-left:auto;min-height:44px}
+  .mobile-panels{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 12px;background:#111214;border-bottom:1px solid var(--line)}
+  .mobile-panels button{padding:10px 6px;min-height:44px;font-weight:600}
+  .mobile-panels button[aria-pressed=true]{background:#35462a;color:#ecffc1;border-color:#a9d867}
+  main>aside:not(.inspector),main>.workspace,main>.inspector{display:none}
+  main>aside.mobile-active-panel,main>.workspace.mobile-active-panel{display:block}
+  main>.inspector.mobile-active-panel{display:block}
+  .workspace{padding:18px 12px}
+  .viewer-title{gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .viewer-actions button{min-height:44px}
+  .stage{min-height:190px}
+  .transport{gap:10px;flex-wrap:wrap;margin:12px 0 20px}
+  .transport button{min-width:44px;min-height:44px}
+  .timeline-head{flex-wrap:wrap}
+  .timeline-head>div{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .timeline-head button{min-height:44px;white-space:normal}
+  .precise-controls label{flex:1 1 100%}
+  .precise-controls button{min-height:44px}
+  .format-controls{grid-template-columns:1fr}
+  .inspector section{padding:16px 0}
+  .inspector .two button,.quick-actions button{min-height:44px}
+  .library-item .library-select{min-height:44px}
+  .library-order button{min-height:36px}
+  #dialog{width:min(100%,560px);max-width:calc(100vw - 20px);padding:20px;max-height:calc(100dvh - 24px)}
+  #dialog .two{grid-template-columns:1fr}
+  #previewDialog,#resultDialog{max-width:calc(100vw - 12px);max-height:calc(100dvh - 16px);padding:12px}
+  .preview-heading{flex-wrap:wrap}
+  .preview-heading button{min-height:44px}
+  .transition-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .transition-gallery button{min-height:64px}
+  footer{padding:0 12px}
+}
+@media(min-width:681px) and (max-width:900px){
+  main{grid-template-columns:190px minmax(0,1fr)}
+  .inspector{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  button,.import,.upload{transition:none}
+}

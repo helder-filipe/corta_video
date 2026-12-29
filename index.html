@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Editor de vídeo local para cortar clips, adicionar imagens, música, texto e exportar vídeos sem enviar ficheiros para servidores.">
   <title>Corta — Estúdio de vídeo</title>
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ux-enhancements.css">
 <link rel="stylesheet" href="subtitles.css">
 <link rel="icon" type="image/svg+xml" href="icons/corta.svg">
 <link rel="icon" href="favicon.ico">
@@ -15,8 +17,8 @@
 <body>
 <header>
   <a class="brand" href="./"><span>◩</span> corta<span class="studio">STUDIO</span></a>
-  <input id="project" aria-label="Nome do projeto" value="O meu primeiro filme">
-  <button id="export" class="primary">↗ Exportar vídeo</button>
+  <input id="project" aria-label="Nome do projeto" autocomplete="off" value="O meu primeiro filme">
+  <button id="export" type="button" class="primary">↗ Exportar vídeo</button>
 </header>
 <main>
   <aside>
@@ -110,7 +112,7 @@
     </section>
   </aside>
 </main>
-<footer><div class="footer-status"><span id="status" role="status">Pronto para criar</span><button id="exportDetails" hidden>Ver exportação</button></div><span>CORTA STUDIO <b>•</b> FEITO PARA AS TUAS IDEIAS</span></footer>
+<footer><div class="footer-status"><span id="status" role="status" aria-live="polite">Pronto para criar</span><button id="exportDetails" hidden>Ver exportação</button></div><span>CORTA STUDIO <b>•</b> FEITO PARA AS TUAS IDEIAS</span></footer>
 <dialog id="dialog" aria-labelledby="exportTitle">
   <button type="button" id="closeExport" class="close" aria-label="Fechar janela de exportação">×</button>
   <div class="eyebrow">O TEU FILME, PRONTO A SAIR</div><h2 id="exportTitle">Exportar vídeo</h2>
@@ -128,6 +130,7 @@
 </dialog>
 <dialog id="previewDialog" aria-labelledby="previewTitle"><div class="preview-heading"><h2 id="previewTitle">Pré-visualização</h2><button id="closePreview">Fechar visualização · Esc</button></div><div id="previewContent"></div></dialog>
 <dialog id="resultDialog" aria-labelledby="resultTitle"><div class="preview-heading"><h2 id="resultTitle">Vídeo exportado</h2><button id="closeResult">Fechar visualização · Esc</button></div><video id="resultVideo" controls playsinline></video></dialog>
+<script src="ux-enhancements.js"></script>
 <script src="image-media.js"></script><script src="timeline.js"></script><script src="app.js"></script><script src="formats.js"></script><script src="text-animations.js"></script><script src="export-ui.js"></script>
 <script src="subtitle-projects.js"></script><script src="subtitles-core.js"></script><script src="subtitles.js"></script>
 </body>
